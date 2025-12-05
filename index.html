@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Tangkap Kotaknya</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            user-select: none;
+        }
+
+        #gameArea {
+            width: 400px;
+            height: 400px;
+            border: 2px solid #333;
+            margin: 20px auto;
+            position: relative;
+            background: #f3f3f3;
+        }
+
+        #box {
+            width: 40px;
+            height: 40px;
+            background: tomato;
+            position: absolute;
+            cursor: pointer;
+        }
+
+        #info {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Game Tangkap Kotaknya</h2>
+
+<div id="info">
+    Skor: <span id="score">0</span> | 
+    Waktu: <span id="time">30</span>
+</div>
+
+<div id="gameArea">
+    <div id="box"></div>
+</div>
+
+<script>
+    const box = document.getElementById("box");
+    const gameArea = document.getElementById("gameArea");
+    const scoreText = document.getElementById("score");
+    const timeText = document.getElementById("time");
+
+    let score = 0;
+    let time = 30;
+
+    function randomPosition() {
+        const maxX = gameArea.clientWidth - box.clientWidth;
+        const maxY = gameArea.clientHeight - box.clientHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        box.style.left = x + "px";
+        box.style.top = y + "px";
+    }
+
+    box.addEventListener("click", () => {
+        score++;
+        scoreText.textContent = score;
+        randomPosition();
+    });
+
+    randomPosition();
+
+    const timer = setInterval(() => {
+        time--;
+        timeText.textContent = time;
+        if (time <= 0) {
+            clearInterval(timer);
+            alert("Waktu habis! Skor Anda: " + score);
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
